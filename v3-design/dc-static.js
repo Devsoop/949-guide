@@ -61,6 +61,9 @@
       }
       target.setAttribute(a.name, interp(a.value, scope));
     }
+    // setAttribute('muted') doesn't mute a created <video>; without the property
+    // browsers treat it as unmuted and block autoplay.
+    if (target.tagName === 'VIDEO' && target.hasAttribute('muted')) { target.defaultMuted = true; target.muted = true; }
     const kids = [];
     (tag === 'template' ? node.content : node).childNodes.forEach((c) => build(c, scope, kids));
     kids.forEach((k) => target.appendChild(k));
