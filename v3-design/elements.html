@@ -673,6 +673,8 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
   header .rx-hl>img,header .rx-hl>.br-sm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
 }
 @media (max-width:767px){
+  /* Shop by: the "All ... parts" link always goes under the tabs on phones (was squeezing beside them on wide iPhones) */
+  div:has(>#sb){flex-direction:column;align-items:flex-start !important;gap:14px}
   /* every section H2 is 34px on phones */
   #lu,#fy,#best,#xp,#faq,#own,#blg{font-size:34px !important}
   /* Find your setup has 3 stats: the third spans the row so no empty cell */
