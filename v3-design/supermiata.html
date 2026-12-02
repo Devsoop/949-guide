@@ -507,6 +507,10 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .xp-ar svg{transition:transform .4s var(--e-ease)}
 .xp-ar[aria-label^="Next"]:hover svg{transform:translateX(4px)}
 .xp-ar[aria-label^="Previous"]:hover svg{transform:translateX(-4px)}
+/* phone + tablet header (burger menu): brand logo centred in the bar, same on 949 and SuperMiata */
+@media (max-width:1023px){
+  header .rx-hl>img,header .rx-hl>.br-sm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+}
 @media (max-width:767px){
   /* every section H2 is 34px on phones */
   #lu,#fy,#best,#xp,#faq,#own,#blg{font-size:34px !important}
