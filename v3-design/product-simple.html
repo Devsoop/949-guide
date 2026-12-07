@@ -522,7 +522,9 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 </style>
 <style>
 /* ---------- product page, option B (clean) ---------- */
-#pdp.pb{background:#FFFFFF;color:#0E0F11}
+/* Usman on the canvas, 8 Dec: "whole pdp using white while was not given to us from client". The page now uses Tech Paper
+   #F6F5F1 from the brand guide, like the homepage; photo tiles take the homepage card tone #ECEAE4 so they still read. */
+#pdp.pb{background:#F6F5F1;color:#0E0F11}
 #pdp.pb *{box-sizing:border-box}
 :where(#pdp.pb) button{font-family:inherit;color:inherit}
 .pb-bc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:20px var(--gut) 0;font-size:13px;color:#53585B}
@@ -536,11 +538,11 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-gal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
 .pb-gal.one{grid-template-columns:minmax(0,1fr)}
 .pb-ths{display:flex;flex-direction:column;gap:8px}
-.pb-th{width:72px;height:72px;padding:0;border:0;background:#F6F5F1;cursor:pointer;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s}
+.pb-th{width:72px;height:72px;padding:0;border:0;background:#ECEAE4;cursor:pointer;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s}
 .pb-th img{width:100%;height:100%;display:block;object-fit:contain;padding:8px;mix-blend-mode:multiply}
 .pb-th:hover{box-shadow:inset 0 0 0 1px #C9CBC9}
 .pb-th[aria-pressed="true"]{box-shadow:inset 0 0 0 1px #0E0F11}
-.pb-stage{position:relative;aspect-ratio:1;background:#F6F5F1;overflow:hidden}
+.pb-stage{position:relative;aspect-ratio:1;background:#ECEAE4;overflow:hidden}
 .pb-stage>img{width:100%;height:100%;display:block;object-fit:contain;padding:7%;mix-blend-mode:multiply}
 .pb-ar{display:none;position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;align-items:center;justify-content:center;background:#fff;border:0;border-radius:50%;cursor:pointer}
 .pb-dots{display:none}
@@ -565,7 +567,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-o-h .c{display:none}
 .pb-o-in{padding:10px 0 0}
 .pb-chips{display:flex;flex-wrap:wrap;gap:6px}
-.pb-chip{flex:none;height:34px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:1px solid #E2DED4;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.pb-chip{flex:none;height:34px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid #D9D5CB;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
 .pb-chips.rt .pb-chip{width:44px;padding:0}
 .pb-chip:hover{border-color:#C9CBC9}
 .pb-chip[aria-pressed="true"]{background:#0E0F11;border-color:#0E0F11;color:#fff !important}
@@ -596,7 +598,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-trust a{border-bottom:1px solid #C9CBC9}.pb-trust a:hover{color:#FC4F00;border-color:#FC4F00}
 /* sticky add to cart: only on the static preview (the canvas cannot fix a bar to the screen) */
 #pdp.pb .pd-stk-w{height:0;overflow:hidden}
-.pb .pd-stk{display:flex;align-items:center;gap:16px;padding:12px var(--gut);background:#fff;border-top:1px solid #E2DED4}
+.pb .pd-stk{display:flex;align-items:center;gap:16px;padding:12px var(--gut);background:#F6F5F1;border-top:1px solid #E2DED4}
 .pb .pd-stk-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .pb .pd-stk-n b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb .pd-stk-n small{font-size:12px;color:#8C9292;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -611,6 +613,8 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-skp{display:none}
 /* sections under the fold */
 .pb-sec{padding:56px var(--gut)}
+/* Usman on the canvas, 8 Dec, on Tech specs: "add thin grey line top of this section" */
+.pb-ts-s{border-top:1px solid #E2DED4}
 #pdp .pb-h2{margin:0;font-size:44px !important;line-height:1}
 .pb-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:36px}
 .pb-hd p{margin:0;max-width:440px;font-size:15px;line-height:1.6;color:#53585B}
@@ -626,7 +630,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-pf-g b{display:block;margin-top:4px;font-size:22px;font-weight:600;line-height:1.3}
 .pb-pf-g p{margin:10px 0 0;max-width:340px;font-size:14px;line-height:1.6;color:#C9CBC9}
 /* collection and brand levels: photo and text side by side (the 100% 50/50 block) */
-.pb-paper{background:#F6F5F1}
+.pb-paper{background:#EDE9DF}
 .pb-sb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;align-items:center}
 .pb-sb.r .pb-sb-i{order:2}
 .pb-sb-i{aspect-ratio:4/3;overflow:hidden;background:#E2DED4}
@@ -732,7 +736,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
   .pb-sk-t{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;padding:0;background:none;border:0;font-size:12.5px;color:#53585B !important;cursor:pointer}
   .pb-sk-t svg{transition:transform .25s}
   .pb-sk-t[aria-expanded="true"] svg{transform:rotate(180deg)}
-  .pb-skp[data-open="true"]{display:block;padding:6px var(--gut) 4px;background:#fff;border-top:1px solid #E2DED4}
+  .pb-skp[data-open="true"]{display:block;padding:6px var(--gut) 4px;background:#F6F5F1;border-top:1px solid #E2DED4}
   .pb-skp ul{margin:0;padding:0;list-style:none}
   .pb-skp li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #E2DED4;font-size:14px;color:#0E0F11;text-align:right}
   .pb-skp li:last-child{border-bottom:0}
@@ -815,7 +819,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .jd-r .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .jd-r time{font-size:13px;color:#8C9292}
 .jd-who{display:flex;align-items:center;gap:12px;margin-top:14px}
-.jd-av{flex:none;display:grid;place-items:center;width:36px;height:36px;background:#F6F5F1;color:#53585B}
+.jd-av{flex:none;display:grid;place-items:center;width:36px;height:36px;background:#ECEAE4;color:#53585B}
 .jd-who b{font-size:15px;font-weight:600;color:#C2410C;overflow-wrap:anywhere}
 .jd-r p{margin:14px 0 0;font-size:15px;line-height:1.7;color:#2F3236}
 .jd-hd .jb{white-space:nowrap}
