@@ -1308,7 +1308,8 @@ class Component extends DCLogic {
 </style>
 <script>
 (function () {
-  var here = /supermiata\.html$/.test(location.pathname) ? 'sm' : '949';
+  // product pages belong to neither homepage, so both brand buttons open a homepage there
+  var p = location.pathname, here = /supermiata\.html$/.test(p) ? 'sm' : (/product[^/]*\.html$/.test(p) ? 'pdp' : '949');
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.mm-brand, .pm-br, [aria-label="Choose a store"] button, .duo a[href="#"], footer a[href="#"]');
     if (!b) return;
