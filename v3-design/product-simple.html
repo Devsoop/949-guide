@@ -1378,7 +1378,9 @@ body.pd-stuck footer{padding-bottom:72px}
 </style>
 <script>
 (function () {
-  function check() { var c = document.querySelector('.pd-cta'); if (!c) return; document.body.classList.toggle('pd-stuck', c.getBoundingClientRect().bottom < 0); }
+  // Option B: the bar comes in as soon as the price scrolls out of view, so the price stays visible while the
+  // customer works through a long list of options (Usman, 7 Dec). Option A: after the add-to-cart button.
+  function check() { var c = document.querySelector('.pb-pr') || document.querySelector('.pd-cta'); if (!c) return; document.body.classList.toggle('pd-stuck', c.getBoundingClientRect().bottom < 0); }
   addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); setInterval(check, 600);
 })();
 </script>
