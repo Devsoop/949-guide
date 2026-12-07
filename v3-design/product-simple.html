@@ -641,6 +641,8 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-bleed .pb-sb-i{aspect-ratio:auto;height:100%}
 .pb-bleed .pb-sb-t{align-self:center;max-width:none;padding:56px 72px 56px var(--gut)}
 .pb-bleed .pb-sb-t>*{max-width:520px}
+/* collection block too, photo on the left (Usman on the canvas, 7 Dec: "remove the image padding no padding should be top bottom and left") */
+.pb-bleed .pb-sb:not(.r) .pb-sb-t{padding:56px var(--gut) 56px 72px}
 #pdp .pb-2c .eb+.pb-h2{margin-top:14px}
 /* the setup guide, now a Details row */
 .pb-gw{padding:0 0 24px}
@@ -672,7 +674,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
   .pb-top{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"gal" "buy" "det";row-gap:28px}
   .pb-det{margin-top:12px}
   .pb-sb{column-gap:40px}
-  .pb-bleed .pb-sb{min-height:480px}.pb-bleed .pb-sb-t{padding-right:40px}
+  .pb-bleed .pb-sb{min-height:480px}.pb-bleed .pb-sb.r .pb-sb-t{padding-right:40px}.pb-bleed .pb-sb:not(.r) .pb-sb-t{padding-left:40px}
   .pb-pf-g>div{padding-right:20px}.pb-pf-g>div+div{padding-left:20px}
   .pb-2c{grid-template-columns:minmax(0,1fr);row-gap:24px}
 }
@@ -705,7 +707,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
   .pb-sb.r .pb-sb-i{order:0}
   .pb-bleed .pb-sb{min-height:0;row-gap:0}
   .pb-bleed .pb-sb-i{aspect-ratio:4/3;height:auto}
-  .pb-bleed .pb-sb-t{padding:36px var(--gut) 56px}
+  .pb-bleed .pb-sb-t,.pb-bleed .pb-sb:not(.r) .pb-sb-t{padding:36px var(--gut) 56px}
   .pb-sb-t p{font-size:15px}
   .pb-sb-a{margin-top:24px}
   .pb-gr{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0}
