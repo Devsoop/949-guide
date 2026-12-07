@@ -608,15 +608,37 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 #pdp .pb-h2{margin:0;font-size:44px !important;line-height:1}
 .pb-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:36px}
 .pb-hd p{margin:0;max-width:440px;font-size:15px;line-height:1.6;color:#53585B}
-.pb-kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.pb-kc .i{display:block;aspect-ratio:4/3;background:#F6F5F1;overflow:hidden}
-.pb-kc .i img{width:100%;height:100%;display:block;object-fit:contain;padding:8%;mix-blend-mode:multiply}
-.pb-kc b{display:block;margin-top:16px;font-size:16px;font-weight:600}
-.pb-kc p{margin:6px 0 0;font-size:14px;line-height:1.55;color:#53585B}
+/* product level: key facts on dark (the 100% key-facts band, in the site palette) */
+.pb-pf{padding:56px var(--gut);background:#0E0F11;color:#fff}
+#pdp .pb-pf .pb-h2{margin-top:14px;color:#fff !important}
+.pb-pf .pb-hd p{color:#C9CBC9}
+.pb-pf-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2F3236}
+.pb-pf-g>div{padding:32px 32px 0 0}
+.pb-pf-g>div+div{padding-left:32px;border-left:1px solid #2F3236}
+.pb-pf-g svg{display:block;color:#FC4F00}
+.pb-pf-g span{display:block;margin-top:22px;font-size:13px;color:#8C9292}
+.pb-pf-g b{display:block;margin-top:4px;font-size:22px;font-weight:600;line-height:1.3}
+.pb-pf-g p{margin:10px 0 0;max-width:340px;font-size:14px;line-height:1.6;color:#C9CBC9}
+/* collection and brand levels: photo and text side by side (the 100% 50/50 block) */
+.pb-paper{background:#F6F5F1}
+.pb-sb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:72px;align-items:center}
+.pb-sb.r .pb-sb-i{order:2}
+.pb-sb-i{aspect-ratio:4/3;overflow:hidden;background:#E2DED4}
+.pb-sb-i img{width:100%;height:100%;display:block;object-fit:cover}
+.pb-sb-t{max-width:520px}
+#pdp .pb-sb-t .pb-h2{margin-top:14px}
+.pb-sb-t p{margin:20px 0 0;font-size:16px;line-height:1.7;color:#53585B}
+.pb-sb-a{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
+.pb-sb-a .jb{padding:0 28px}
+.pb-sb-a .pb-lk{font-size:14px}
+#pdp .pb-2c .eb+.pb-h2{margin-top:14px}
+/* the setup guide, now a Details row */
+.pb-gw{padding:0 0 24px}
+.pb-gw>p{margin:0 0 14px;font-size:15px;line-height:1.6;color:#53585B}
 .pb-gd{border-top:1px solid #E2DED4}
-.pb-gr{display:grid;grid-template-columns:180px 220px minmax(0,1fr) 120px;column-gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid #E2DED4;font-size:14px}
+.pb-gr{display:grid;grid-template-columns:96px 150px minmax(0,1fr) 72px;column-gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid #E2DED4;font-size:14px}
 .pb-gr.h{padding:12px 0;font-size:12px;color:#8C9292}
-.pb-gr>b{font-size:16px;font-weight:600}
+.pb-gr>b{font-size:15px;font-weight:600}
 .pb-gr .r{font-weight:600}
 .pb-gr .r small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:#8C9292}
 .pb-gr p{margin:0;line-height:1.5;color:#53585B}
@@ -638,7 +660,8 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 }
 @media (max-width:1023px){
   .pb-top{grid-template-columns:minmax(0,1fr);row-gap:28px}
-  .pb-kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pb-sb{column-gap:40px}
+  .pb-pf-g>div{padding-right:20px}.pb-pf-g>div+div{padding-left:20px}
   .pb-2c{grid-template-columns:minmax(0,1fr);row-gap:24px}
 }
 @media (max-width:767px){
@@ -661,8 +684,15 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
   .pb-cta .jb{height:50px;font-size:16px}
   #pdp .pb-h2{font-size:34px !important}
   .pb-hd{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:24px}
-  .pb-kit{gap:20px 12px}
-  .pb-kc b{margin-top:12px;font-size:15px}.pb-kc p{font-size:13px}
+  .pb-pf-g{grid-template-columns:minmax(0,1fr)}
+  .pb-pf-g>div,.pb-pf-g>div+div{padding:24px 0;border-left:0}
+  .pb-pf-g>div+div{border-top:1px solid #2F3236}
+  .pb-pf-g>div:last-child{padding-bottom:0}
+  .pb-pf-g span{margin-top:16px}.pb-pf-g b{font-size:20px}
+  .pb-sb{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .pb-sb.r .pb-sb-i{order:0}
+  .pb-sb-t p{font-size:15px}
+  .pb-sb-a{margin-top:24px}
   .pb-gr{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0}
   .pb-gr.h{display:none}
   .pb-gr .r{grid-column:2;grid-row:1;text-align:right}
@@ -910,6 +940,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
     <!-- added-to-cart note (live site: Horizon opens the cart drawer) -->
     <div role="status" class="qa-toast" style="{{toastS}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FC4F00" stroke-width="2.2"><path d="M5 12l5 5L20 7"></path></svg><span><strong>Added to cart</strong><br><span style="color:#8C9292">{{toastTxt}}</span></span><a href="#" class="cond" style="margin-left:auto;border-bottom:1px solid #EDE9DF">View cart</a></div>
   </section>
+<section class="pb-sec pb-paper" aria-labelledby="brd"><div class="pb-sb r"><div class="pb-sb-i"><img src="assets/a574855285ded1c1e2401cbf8020d608.jpg" alt="Orange SuperMiata ND on a forest road" loading="lazy"></div><div class="pb-sb-t"><span class="eb">SuperMiata</span><h2 id="brd" class="anton pb-h2">Proven on our race cars</h2><p>SuperMiata parts are the same hardware we use on our own race Miatas, including our multiple national championship winning cars. Questions about your build? Ed and Eric answer them.</p><div class="pb-sb-a"><a href="#" class="jb jb-d">About SuperMiata</a><a href="#" class="pb-lk">Shop all SuperMiata</a></div></div></div></section>
 <section aria-label="Why shop with us" class="wrap bg-w" style="padding-top:0;padding-bottom:0;background:#FFFFFF;border-top:1px solid #E4E4E4">
     <div class="rx-vs" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:22px 0">
       <a href="#" class="vs-i"><span class="vs-ic"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h12v10H2zM14 10h4l4 4v2h-8"></path><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span><span style="display:flex;flex-direction:column;gap:4px"><span class="vs-t">Free US shipping</span><span class="vs-s">on US orders over $400</span></span></a>
@@ -945,7 +976,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"select","default":"900","options":["768","800","900","1080"]},"$preview":{"width":1440,"height":3011}}'>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"select","default":"900","options":["768","800","900","1080"]},"$preview":{"width":1440,"height":3588}}'>
 class Component extends DCLogic {
   // announcement: 1.3s roll-in + 5s hold, then next; arrows restart the timer
   componentDidMount() { this._rz = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rz); this.annStart(); this._cdT = setInterval(() => this.setState({ cdTick: Date.now() }), 1000); }
