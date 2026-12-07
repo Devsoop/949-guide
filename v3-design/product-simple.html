@@ -544,7 +544,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-th[aria-pressed="true"]{box-shadow:inset 0 0 0 1px #0E0F11}
 .pb-stage{position:relative;aspect-ratio:1;background:#ECEAE4;overflow:hidden}
 .pb-stage>img{width:100%;height:100%;display:block;object-fit:contain;padding:7%;mix-blend-mode:multiply}
-.pb-ar{display:none;position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;align-items:center;justify-content:center;background:#fff;border:0;border-radius:50%;cursor:pointer}
+.pb-ar{display:none;position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;align-items:center;justify-content:center;background:#F6F5F1;border:0;border-radius:50%;cursor:pointer}
 .pb-dots{display:none}
 /* buy column */
 .pb-buy{display:flex;flex-direction:column;min-width:0}
@@ -568,24 +568,29 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-st+.pb-cta{margin-top:12px}
 /* options: every group is visible. Label left, current pick right (quiet), small one-line buttons under it.
    FOLD (below) brings back rows that open one at a time, with the same small buttons. */
-.pb-opts{margin-top:28px;padding:8px 0;border-top:1px solid #E2DED4;border-bottom:1px solid #E2DED4}
-.pb-o{padding:14px 0}
-.pb-o-h{width:100%;display:flex;align-items:baseline;gap:16px;padding:0;background:none;border:0;text-align:left;font-size:13.5px}
+/* Usman on the canvas, 8 Dec, on the options: "in form can we use font sizes and color schemes looks less crowded maybe
+   some more cleaner". The pick now sits right after its name (no grey column on the right), chip text is quieter,
+   the help links are smaller and lighter, and groups get more air. */
+.pb-opts{margin-top:28px;padding:6px 0 4px;border-top:1px solid #E2DED4}
+.pb-o{padding:16px 0}
+.pb-o+.pb-o{padding-top:6px}
+.pb-o-h{width:100%;display:flex;align-items:baseline;gap:8px;padding:0;background:none;border:0;text-align:left;font-size:13px}
 .pb-o-h .l{flex:0 0 auto;font-weight:600;color:#0E0F11}
-.pb-o-h .v{flex:1;min-width:0;text-align:right;font-size:13px;color:#8C9292;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-o-h .v{flex:1;min-width:0;font-size:13px;color:#8C9292;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-o-h .v:not(:empty)::before{content:"·";margin-right:8px;color:#C9CBC9}
 .pb-o-h .c{display:none}
-.pb-o-in{padding:10px 0 0}
+.pb-o-in{padding:12px 0 0}
 .pb-chips{display:flex;flex-wrap:wrap;gap:6px}
-.pb-chip{flex:none;height:34px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid #D9D5CB;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.pb-chip{flex:none;height:34px;min-width:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid #D9D5CB;font-size:13px;font-weight:400;color:#53585B;white-space:nowrap;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
 .pb-chips.rt .pb-chip{width:44px;padding:0}
-.pb-chip:hover{border-color:#C9CBC9}
-.pb-chip[aria-pressed="true"]{background:#0E0F11;border-color:#0E0F11;color:#fff !important}
+.pb-chip:hover{border-color:#8C9292;color:#0E0F11}
+.pb-chip[aria-pressed="true"]{background:#0E0F11;border-color:#0E0F11;color:#F6F5F1 !important;font-weight:500}
 .pb-chip .k{display:flex;align-items:center;justify-content:center;width:12px;font-size:15px;line-height:1;color:#8C9292}
-.pb-chip .k1{display:none;color:#fff}
+.pb-chip .k1{display:none;color:#F6F5F1}
 .pb-chip[aria-pressed="true"] .k0{display:none}
 .pb-chip[aria-pressed="true"] .k1{display:flex}
 .pb-lks{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:10px}
-.pb-lk{padding:0;background:none;border:0;font-size:13px;color:#53585B !important;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pb-lk{padding:0;background:none;border:0;font-size:12px;color:#8C9292 !important;text-decoration:underline;text-decoration-color:#C9CBC9;text-underline-offset:3px;cursor:pointer}
 .pb-lk:hover{color:#0E0F11 !important}
 .pb-lk[aria-pressed="true"]{color:#0E0F11 !important;font-weight:600}
 .pb-opts.fold{padding:0;border-bottom:0}
@@ -628,8 +633,8 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:36px}
 .pb-hd p{margin:0;max-width:440px;font-size:15px;line-height:1.6;color:#53585B}
 /* product level: key facts on dark (the 100% key-facts band, in the site palette) */
-.pb-pf{padding:56px var(--gut);background:#0E0F11;color:#fff}
-#pdp .pb-pf .pb-h2{margin-top:14px;color:#fff !important}
+.pb-pf{padding:56px var(--gut);background:#0E0F11;color:#F6F5F1}
+#pdp .pb-pf .pb-h2{margin-top:14px;color:#F6F5F1 !important}
 .pb-pf .pb-hd p{color:#C9CBC9}
 .pb-pf-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2F3236}
 .pb-pf-g>div{padding:32px 32px 0 0}
@@ -757,14 +762,15 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-ts>div{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:16px 0;border-bottom:1px solid #C9CBC9}
 .pb-ts span{flex:none;font-size:13px;color:#53585B}.pb-ts b{font-size:14px;font-weight:500;text-align:right}
 .pb-vid{position:relative;display:block;aspect-ratio:16/8;background:#0E0F11;overflow:hidden;color:#EDE9DF}
-.pb-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.pb-vid:hover img{transform:scale(1.04)}
+.pb-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.pb-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,17,0) 55%,rgba(14,15,17,.6))}
+.pb-vid .cp{z-index:1}
 .pb-vid .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#FC4F00;color:#0E0F11}
 .pb-vid .cp{position:absolute;left:var(--gut);bottom:28px;display:flex;flex-direction:column;gap:8px}
 .pb-vid .cp .eb{font-size:14px}
 .pb-vid .cp b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
 .pb-dark{background:#0E0F11;color:#EDE9DF}
-#pdp .pb-dark .pb-h2{color:#fff !important}
+#pdp .pb-dark .pb-h2{color:#F6F5F1 !important}
 .pb-dark .pb-sb-t p{color:#B9B6AE}
 @media (max-width:767px){
   .pb-ts{grid-template-columns:minmax(0,1fr)}
