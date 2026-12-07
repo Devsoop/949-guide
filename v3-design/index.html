@@ -1615,6 +1615,12 @@ class Component extends DCLogic {
   }
 }
 </script>
+<style>
+@media (min-width:1024px) and (max-width:1199px){
+  header{grid-template-columns:auto minmax(0,1fr) auto !important;column-gap:24px}
+  header nav[aria-label="Main"]{justify-content:center;gap:18px !important}
+}
+</style>
 <script>
 (function () {
   var here = /supermiata\.html$/.test(location.pathname) ? 'sm' : '949';
