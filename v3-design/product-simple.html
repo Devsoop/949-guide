@@ -596,6 +596,13 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb .pd-stk-n small{font-size:12px;color:#8C9292;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pb .pd-stk-p{font-size:17px;font-weight:600}
 .pb .pd-stk .jb{height:44px;padding:0 22px;font-size:14px}
+/* the picks under the name: label in grey, pick in ink, thin dividers; wraps to a second line on narrow screens */
+.pb-sk{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px;margin:2px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.45;color:#0E0F11}
+.pb-sk li{display:inline-flex;align-items:center;white-space:nowrap}
+.pb-sk li+li::before{content:"";width:1px;height:11px;margin:0 12px;background:#C9CBC9}
+.pb-sk span,.pb-skp span{color:#8C9292;margin-right:6px}
+.pb-sk-t{display:none}
+.pb-skp{display:none}
 /* sections under the fold */
 .pb-sec{padding:56px var(--gut)}
 #pdp .pb-h2{margin:0;font-size:44px !important;line-height:1}
@@ -663,6 +670,15 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
   .pb-gr .b{font-size:13px}.pb-gr .b i{display:inline}
   .pb-sp{grid-template-columns:minmax(0,1fr)}
   .pb .pd-stk{gap:12px;padding-top:10px;padding-bottom:10px}.pb .pd-stk-n small{display:none}.pb .pd-stk .jb{padding:0 16px}
+  .pb-sk{display:none}
+  .pb-sk-t{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;padding:0;background:none;border:0;font-size:12.5px;color:#53585B !important;cursor:pointer}
+  .pb-sk-t svg{transition:transform .25s}
+  .pb-sk-t[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .pb-skp[data-open="true"]{display:block;padding:6px var(--gut) 4px;background:#fff;border-top:1px solid #E2DED4}
+  .pb-skp ul{margin:0;padding:0;list-style:none}
+  .pb-skp li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #E2DED4;font-size:14px;color:#0E0F11;text-align:right}
+  .pb-skp li:last-child{border-bottom:0}
+  .pb-skp span{margin:0;text-align:left}
 }
 </style><style>
 /* ---------- Judge.me review widget, restyled to the site ---------- */
@@ -1292,7 +1308,7 @@ class Component extends DCLogic {
     })();
 
     // ---------- product page: option state, live price (same rule as snippets/custom-price.liquid), gallery, accordions ----------
-    const PD = {"base": 19800, "cart": "Coaxial billet mounts (pair)", "sub": "Pair", "groups": [], "addons": [], "summary": [], "stk": [], "gallery": [["assets/bfa8e89df26d40c5834e660ff67bd799.jpg", "SuperMiata coaxial billet mount"]], "acc": [["desc", 1], ["ship", 0]]};
+    const PD = {"base": 19800, "cart": "Coaxial billet mounts (pair)", "sub": "Pair", "groups": [], "addons": [], "summary": [], "stk": [], "stkOpen": false, "gallery": [["assets/bfa8e89df26d40c5834e660ff67bd799.jpg", "SuperMiata coaxial billet mount"]], "acc": [["desc", 1], ["ship", 0]]};
     const ps = st.pd || {};
     const setP = (o) => this.setState({ pd: { ...ps, ...o } });
     const usd = (c) => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
@@ -1334,6 +1350,10 @@ class Component extends DCLogic {
       lines: PD.summary.map((l) => l.g != null ? { k: PD.groups[l.g].k, v: pdSel[l.g].sum } : l.addons ? { k: 'Add-ons', v: pdAdds.length ? pdAdds.map((a) => a.sum).join(', ') : 'None' } : l),
       addVal: pdAdds.length ? pdAdds.map((a) => a.sum).join(', ') : 'None',
       addTxt: pdAdds.length ? pdAdds.length + ' added' : 'Optional',
+      picks: PD.groups.map((g, gi) => ({ k: g.k, v: pdSel[gi].help ? 'Help me choose' : pdSel[gi].t }))
+        .concat(pdAdds.length ? [{ k: 'Add-ons', v: pdAdds.map((a) => a.t).join(', ') }] : []),
+      pickN: (PD.groups.length + pdAdds.length) + ' options selected',
+      stkOpen: String(ps.stk != null ? ps.stk : !!PD.stkOpen), stkToggle: () => setP({ stk: !(ps.stk != null ? ps.stk : !!PD.stkOpen) }),
       short: PD.stk.length ? PD.stk.map((i) => pdSel[i].t).join(' / ') + (pdSel[2] ? ' · ' + pdSel[2].sum.replace('Racing Beat ', '') : '') : PD.sub,
       mBtn: String(pdMode === 'btn'), mDd: String(pdMode === 'dd'), setBtn: () => setP({ mode: 'btn', dd: -1 }), setDd: () => setP({ mode: 'dd', dd: -1 }),
       gimg: PD.gallery[pdGi][0], galt: PD.gallery[pdGi][1], gcount: (pdGi + 1) + ' / ' + pdN,
