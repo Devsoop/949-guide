@@ -529,16 +529,16 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 :where(#pdp.pb) button{font-family:inherit;color:inherit}
 .pb-bc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:20px var(--gut) 0;font-size:13px;color:#53585B}
 .pb-bc a:hover{color:#FC4F00}.pb-bc span[aria-current]{color:#0E0F11;font-weight:500}
-.pb-top{display:grid;grid-template-columns:minmax(0,1fr) 456px;grid-template-rows:auto 1fr;grid-template-areas:"gal buy" "det buy";column-gap:72px;padding:24px var(--gut) 56px;align-items:start}
+/* Usman on the canvas, 8 Dec, on the product top: "i think these should be 50/50 and thumbnails should be under the image" */
+.pb-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"gal buy" "det buy";column-gap:72px;padding:24px var(--gut) 56px;align-items:start}
 .pb-top>.pb-gal{grid-area:gal}.pb-top>.pb-buy{grid-area:buy}
 /* details under the photos */
 .pb-det{grid-area:det;margin-top:40px;min-width:0}
 .pb-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* gallery: one photo, small thumbnails beside it */
-.pb-gal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
-.pb-gal.one{grid-template-columns:minmax(0,1fr)}
-.pb-ths{display:flex;flex-direction:column;gap:8px}
-.pb-th{width:72px;height:72px;padding:0;border:0;background:#ECEAE4;cursor:pointer;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s}
+.pb-gal{display:flex;flex-direction:column;gap:12px}
+.pb-ths{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.pb-th{width:100%;aspect-ratio:1;height:auto;padding:0;border:0;background:#ECEAE4;cursor:pointer;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s}
 .pb-th img{width:100%;height:100%;display:block;object-fit:contain;padding:8px;mix-blend-mode:multiply}
 .pb-th:hover{box-shadow:inset 0 0 0 1px #C9CBC9}
 .pb-th[aria-pressed="true"]{box-shadow:inset 0 0 0 1px #0E0F11}
@@ -697,7 +697,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-sp span{color:#8C9292}
 .pb-sp b{font-weight:500;text-align:right}
 @media (max-width:1279px){
-  .pb-top{grid-template-columns:minmax(0,1fr) 400px;column-gap:40px}
+  .pb-top{column-gap:40px}
 }
 @media (max-width:1023px){
   .pb-top{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"gal" "buy" "det";row-gap:28px}
@@ -1080,7 +1080,7 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"select","default":"900","options":["768","800","900","1080"]},"$preview":{"width":1440,"height":3546}}'>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"select","default":"900","options":["768","800","900","1080"]},"$preview":{"width":1440,"height":3382}}'>
 class Component extends DCLogic {
   // announcement: 1.3s roll-in + 5s hold, then next; arrows restart the timer
   componentDidMount() { this._rz = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this._rz); this.annStart(); this._cdT = setInterval(() => this.setState({ cdTick: Date.now() }), 1000); }
