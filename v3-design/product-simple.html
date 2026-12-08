@@ -614,7 +614,14 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pb-cta .jb-o{background:#0E0F11;color:#EDE9DF;transition:background-color .15s,color .15s}
 .pb-cta .jb-o:hover{background:#FC4F00;color:#0E0F11}
 /* Your build (option A's box, 8 Dec) */
-.pd-sum{margin-top:16px;padding:20px;background:#fff;border:1px solid #E2DED4}
+.pd-sum{margin-top:16px;padding:0 20px;background:#fff;border:1px solid #E2DED4}
+.pb-sum-h{width:100%;display:flex;align-items:center;gap:12px;padding:16px 0;background:none;border:0;font:inherit;color:#0E0F11;text-align:left;cursor:pointer}
+.pb-sum-h h3{margin:0 !important}
+.pb-sum-n{flex:1;font-size:12px;color:#8C9292}
+.pb-sum-p{font-size:15px;font-weight:600}
+.pb-sum-h .fq-i{width:24px;height:24px}
+.pb-sum-h:hover h3{color:#FC4F00}
+.pb-sum-in{padding:0 0 20px;border-top:1px solid #EFECE5}
 .pd-sum h3{margin:0 0 12px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.06em}
 .pd-ln{display:flex;justify-content:space-between;gap:20px;padding:7px 0;font-size:13px;line-height:1.4;border-bottom:1px solid #EFECE5}
 .pd-ln span{flex:none;color:#53585B}.pd-ln b{font-weight:500;text-align:right}
@@ -1495,6 +1502,8 @@ class Component extends DCLogic {
     const pd = {
       price: usd(pdUnit), total: usd(pdUnit * pdQty), qty: String(pdQty),
       cashAmt: usd(Math.round(pdUnit * 0.02)),
+      sumOn: String(!!ps.sum), sumPick: () => setP({ sum: !ps.sum }), sumN: ps.sum ? '' : 'See every part',
+      sumBody: ps.sum ? 'grid-template-rows:1fr;opacity:1' : 'grid-template-rows:0fr;opacity:0', sumIcon: ps.sum ? 'transform:rotate(45deg)' : 'transform:none',
       cash: 'Earn ' + usd(Math.round(pdUnit * 0.02)) + ' in Orange Cash with this order.',
       inc: () => setP({ qty: pdQty + 1 }), dec: () => setP({ qty: Math.max(1, pdQty - 1) }),
       add: () => addToCart(-1, PD.cart + ' · ' + usd(pdUnit * pdQty)),
