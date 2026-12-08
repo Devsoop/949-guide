@@ -629,8 +629,10 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 .pd-sum-t span{font-size:13px;font-weight:600}
 .pd-sum-t b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:26px}
 /* trust row under Add to cart, the Option A row with icons (Usman on the canvas, 8 Dec: "pls add this in new version of the pdp") */
-.pb-trust{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:12px;line-height:1.3;color:#53585B}
-.pb-trust>span{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:6px}.pb-trust svg{flex:none;width:16px;height:16px;color:#0E0F11}
+/* then (thread 239e3a09): "add border with seprator border thin one with top and bottom padding" */
+.pb-trust{display:flex;margin-top:14px;padding:12px 0;border:1px solid #E2DED4;font-size:12px;line-height:1.3;color:#53585B}
+.pb-trust>span{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px}
+.pb-trust>span+span{border-left:1px solid #E2DED4}.pb-trust svg{flex:none;width:16px;height:16px;color:#0E0F11}
 .pb-trust a{border-bottom:1px solid #C9CBC9}.pb-trust a:hover{color:#FC4F00;border-color:#FC4F00}
 /* sticky add to cart: only on the static preview (the canvas cannot fix a bar to the screen) */
 #pdp.pb .pd-stk-w{height:0;overflow:hidden}
@@ -731,8 +733,8 @@ a.pc-cta:hover,a:hover>.pc-cta,a:hover .bl-r{color:var(--e-orange)}
 }
 @media (max-width:767px){
   .pb-bc{padding-top:14px;font-size:12px}
-  .pb-trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:11px;text-align:center}
-  .pb-trust>span{flex-direction:column;gap:5px;white-space:normal}
+  .pb-trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:11px;text-align:center}
+  .pb-trust>span{flex-direction:column;gap:5px;padding:0 6px}
   .pb-top{padding-top:14px;row-gap:24px}
   .pb-gal,.pb-gal.one{display:block;margin:0 calc(-1 * var(--gut))}
   .pb-ths{display:none}
